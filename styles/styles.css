@@ -24,6 +24,7 @@
   --button-color: var(--dark-color);
   --button-text-color: #f4f6f3;
   --on-dark-color: #f4f6f3;
+  --footer-color: #11261f; /* the same hills at night */
   --on-lamp-color: #1c2b28;
 
   /* fonts */
@@ -55,6 +56,7 @@
   --background-color: #13201d;
   --light-color: #1c2e2a;
   --dark-color: #0b1513;
+  --footer-color: #08100e;
   --text-color: #e9efe9;
   --muted-color: #afc0b8;
   --link-color: #f2c14e;
@@ -115,7 +117,14 @@ body {
 }
 
 body.appear {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+/* keeps the footer at the bottom on short pages */
+main {
+  flex: 1 0 auto;
 }
 
 header {
@@ -201,7 +210,6 @@ a:hover {
 }
 
 /* links inside text are underlined, so colour isn't the only clue */
-footer a:any-link,
 main p a:any-link:not(.button),
 main li a:any-link:not(.button) {
   text-decoration: underline;
