@@ -8,7 +8,7 @@ It's based on Adobe's [AEM boilerplate](https://github.com/adobe/aem-boilerplate
 
 ## Links
 
-- **Live site:** https://main--aem-eds--asapaman.aem.live/
+- **Live site:** https://ekantcafe.kumaraman.in/
 - **Preview site:** https://main--aem-eds--asapaman.aem.page/
 - **Content:** https://da.live/#/asapaman/aem-eds (sign-in needed)
 
