@@ -12,27 +12,31 @@
 
 :root {
   /* colors */
-  --background-color: white;
-  --light-color: #f8f8f8;
-  --dark-color: #505050;
-  --text-color: #131313;
-  --link-color: #3b63fb;
-  --link-hover-color: #1d3ecf;
+  --background-color: #f4f6f3; /* morning mist */
+  --light-color: #e3eae4; /* mist over pines */
+  --dark-color: #1b3a34; /* deodar green */
+  --text-color: #1c2b28;
+  --muted-color: #4d5f5a;
+  --link-color: #a3264a; /* buransh, the hill rhododendron */
+  --link-hover-color: #7d1836;
+  --lamp-color: #f2c14e; /* the light left on */
+  --line-color: #c3cfc7;
 
   /* fonts */
-  --body-font-family: roboto, roboto-fallback, sans-serif;
-  --heading-font-family: roboto-condensed, roboto-condensed-fallback, sans-serif;
+  --body-font-family: mukta, mukta-fallback, sans-serif;
+  --heading-font-family: eczar, eczar-fallback, serif;
+  --note-font-family: kalam, cursive;
 
   /* body sizes */
-  --body-font-size-m: 22px;
-  --body-font-size-s: 19px;
-  --body-font-size-xs: 17px;
+  --body-font-size-m: 19px;
+  --body-font-size-s: 17px;
+  --body-font-size-xs: 16px;
 
   /* heading sizes */
-  --heading-font-size-xxl: 55px;
-  --heading-font-size-xl: 44px;
-  --heading-font-size-l: 34px;
-  --heading-font-size-m: 27px;
+  --heading-font-size-xxl: 52px;
+  --heading-font-size-xl: 36px;
+  --heading-font-size-l: 25px;
+  --heading-font-size-m: 23px;
   --heading-font-size-s: 24px;
   --heading-font-size-xs: 22px;
 
@@ -42,28 +46,28 @@
 
 /* fallback fonts */
 @font-face {
-  font-family: roboto-condensed-fallback;
-  size-adjust: 88.82%;
-  src: local('Arial');
+  font-family: eczar-fallback;
+  size-adjust: 98%;
+  src: local('Georgia');
 }
 
 @font-face {
-  font-family: roboto-fallback;
-  size-adjust: 99.529%;
+  font-family: mukta-fallback;
+  size-adjust: 95%;
   src: local('Arial');
 }
 
 @media (width >= 900px) {
   :root {
     /* body sizes */
-    --body-font-size-m: 18px;
-    --body-font-size-s: 16px;
-    --body-font-size-xs: 14px;
+    --body-font-size-m: 20px;
+    --body-font-size-s: 18px;
+    --body-font-size-xs: 16px;
 
     /* heading sizes */
-    --heading-font-size-xxl: 45px;
-    --heading-font-size-xl: 36px;
-    --heading-font-size-l: 28px;
+    --heading-font-size-xxl: 84px;
+    --heading-font-size-xl: 46px;
+    --heading-font-size-l: 27px;
     --heading-font-size-m: 22px;
     --heading-font-size-s: 20px;
     --heading-font-size-xs: 18px;
@@ -107,9 +111,10 @@ h6 {
   margin-top: 0.8em;
   margin-bottom: 0.25em;
   font-family: var(--heading-font-family);
-  font-weight: 600;
-  line-height: 1.25;
-  scroll-margin: 40px;
+  font-weight: 500;
+  line-height: 1.15;
+  scroll-margin: calc(var(--nav-height) + 24px);
+  text-wrap: balance;
 }
 
 h1 { font-size: var(--heading-font-size-xxl); }
@@ -179,7 +184,7 @@ button.button {
   max-width: 100%;
   margin: 0;
   border: 2px solid transparent;
-  border-radius: 2.4em;
+  border-radius: 4px;
   padding: 0.5em 1.2em;
   font: inherit;
   font-weight: 500;
@@ -199,8 +204,8 @@ button.button:disabled {
 
 a.button.primary,
 button.button.primary {
-  border-color: var(--text-color);
-  background-color: var(--text-color);
+  border-color: var(--dark-color);
+  background-color: var(--dark-color);
   color: var(--background-color);
 }
 
@@ -208,9 +213,9 @@ a.button.primary:hover,
 a.button.primary:focus-visible,
 button.button.primary:hover,
 button.button.primary:focus-visible {
-  border-color: var(--dark-color);
-  background-color: var(--dark-color);
-  color: var(--light-color);
+  border-color: var(--link-color);
+  background-color: var(--link-color);
+  color: var(--background-color);
 }
 
 a.button.primary[aria-disabled="true"],
@@ -297,7 +302,7 @@ main img {
 
 /* sections */
 main > .section {
-  margin: 40px 0;
+  margin: 72px 0;
 }
 
 main > .section > div {
@@ -318,8 +323,60 @@ main > .section:first-of-type {
 
 /* section metadata */
 main .section.light,
-main .section.highlight {
+main .section.highlight,
+main .section.dark {
   background-color: var(--light-color);
   margin: 0;
-  padding: 40px 0;
+  padding: 72px 0;
+}
+
+main .section.dark {
+  --link-color: var(--lamp-color);
+  --link-hover-color: white;
+  --muted-color: #c5d3cc;
+  --line-color: #3f5f57;
+
+  background-color: var(--dark-color);
+  color: var(--background-color);
+}
+
+main .section.centered {
+  text-align: center;
+}
+
+main .section.centered .default-content-wrapper > p {
+  max-width: 32em;
+  margin-inline: auto;
+}
+
+/* long reading: one narrow column */
+main .section.story .default-content-wrapper {
+  max-width: 34em;
+  line-height: 1.75;
+}
+
+main > .section.story:first-of-type {
+  margin-top: 56px;
+}
+
+main .section.story h1 {
+  font-size: var(--heading-font-size-xl);
+}
+
+main .section.story h2 {
+  margin-top: 1.6em;
+  font-size: var(--heading-font-size-l);
+}
+
+main .section > div > :first-child {
+  margin-top: 0;
+}
+
+main > .section:empty {
+  display: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--link-color);
+  outline-offset: 3px;
 }

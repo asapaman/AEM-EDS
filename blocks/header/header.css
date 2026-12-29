@@ -13,7 +13,7 @@ header nav {
     'hamburger brand tools' var(--nav-height)
     'sections sections sections' 1fr / auto 1fr auto;
   align-items: center;
-  gap: 0 24px;
+  gap: 0 16px;
   margin: auto;
   max-width: 1248px;
   height: var(--nav-height);
@@ -138,9 +138,11 @@ header nav[aria-expanded='true'] .nav-hamburger-icon::after {
 header .nav-brand {
   grid-area: brand;
   flex-basis: 128px;
-  font-size: var(--heading-font-size-s);
-  font-weight: 700;
+  font-family: var(--heading-font-family);
+  font-size: 23px;
+  font-weight: 600;
   line-height: 1;
+  white-space: nowrap;
 }
 
 header nav .nav-brand img {
@@ -270,4 +272,10 @@ header nav .nav-sections .nav-drop > button[aria-expanded='false'] + ul {
 /* tools */
 header nav .nav-tools {
   grid-area: tools;
+}
+
+header nav .nav-tools a.button:any-link {
+  padding: 0.5em 0.9em;
+  color: var(--background-color);
+  font-size: 16px;
 }

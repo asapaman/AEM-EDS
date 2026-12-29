@@ -5,33 +5,103 @@
 
 .hero {
   position: relative;
-  padding: 40px 24px;
-  min-height: 300px;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  box-sizing: border-box;
+  min-height: min(78vh, 760px);
+  padding: 120px 24px 48px;
+  background-color: var(--dark-color);
+  color: white;
+}
+
+.hero.small {
+  min-height: 400px;
+}
+
+.hero > div {
+  width: 100%;
+  max-width: 1200px;
+  margin: auto auto 0;
 }
 
 .hero h1 {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-  color: var(--background-color);
+  max-width: 9ch;
+  margin: 0;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.hero.small h1 {
+  max-width: 18ch;
+  font-size: clamp(42px, 6vw, 64px);
+}
+
+.hero .hero-stop {
+  color: var(--lamp-color);
+}
+
+.hero p {
+  max-width: 34em;
+  margin: 16px 0 0;
+}
+
+.hero p.button-wrapper {
+  display: inline-block;
+  margin: 28px 12px 0 0;
+}
+
+.hero a.button.primary {
+  border-color: var(--lamp-color);
+  background-color: var(--lamp-color);
+  color: var(--text-color);
+}
+
+.hero a.button.primary:hover,
+.hero a.button.primary:focus-visible {
+  border-color: white;
+  background-color: white;
+}
+
+.hero a.button.secondary {
+  border-color: white;
+  color: white;
+}
+
+.hero a.button.secondary:hover,
+.hero a.button.secondary:focus-visible {
+  background-color: white;
+  color: var(--text-color);
+}
+
+.hero :focus-visible {
+  outline-color: white;
 }
 
 .hero picture {
   position: absolute;
-  z-index: -1;
+  z-index: -2;
   inset: 0;
-  object-fit: cover;
-  box-sizing: border-box;
 }
 
 .hero img {
+  display: block;
   object-fit: cover;
   width: 100%;
   height: 100%;
 }
 
+/* keeps white text readable on any photo */
+.hero::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(to top, rgb(14 34 30 / 85%), rgb(14 34 30 / 42%) 50%, rgb(14 34 30 / 0%));
+}
+
 @media (width >= 900px) {
   .hero {
-    padding: 40px 32px;
+    padding: 160px 32px 72px;
   }
 }

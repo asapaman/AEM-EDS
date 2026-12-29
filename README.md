@@ -2,6 +2,8 @@
 
 My learning project for [Adobe Edge Delivery Services](https://www.aem.live/docs/) (EDS). I'm using it to learn how to build fast AEM websites with Document Authoring and plain JavaScript and CSS.
 
+The site is Ekant Cafe, an imaginary cafe in the hills.
+
 It's based on Adobe's [AEM boilerplate](https://github.com/adobe/aem-boilerplate).
 
 ## Links
@@ -39,10 +41,11 @@ npm run lint
 
 | Path | What's inside |
 |---|---|
-| `blocks/` | Page components, one folder each: cards, columns, footer, fragment, header, hero, widget |
+| `blocks/` | Page components, one folder each: cards, columns, footer, fragment, header, hero, notes, price-list, quiet-minute, widget |
 | `scripts/scripts.js` | Page loading for this site |
 | `scripts/aem.js` | Adobe's core library, not edited here |
 | `styles/` | Global styles and fonts |
+| `fonts/` | Eczar, Mukta and Kalam, with their SIL Open Font License files |
 | `icons/` | SVG icons |
 | `head.html` | Tags added to the head of every page |
 

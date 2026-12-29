@@ -1,0 +1,63 @@
+.price-list > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.price-list li {
+  display: grid;
+  grid-template:
+    'name value' auto
+    'description value' auto / 1fr auto;
+  gap: 0 24px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line-color);
+}
+
+.price-list li:first-child {
+  padding-top: 4px;
+}
+
+.price-list li p {
+  margin: 0;
+}
+
+.price-list .price-list-name {
+  grid-area: name;
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-l);
+  line-height: 1.25;
+}
+
+.price-list .price-list-description {
+  grid-area: description;
+  color: var(--muted-color);
+}
+
+.price-list .price-list-value {
+  grid-area: value;
+  color: var(--link-color);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* on wide screens the section heading sits beside the list */
+@media (width >= 900px) {
+  main > .section.price-list-container {
+    display: grid;
+    grid-template-columns: minmax(32px, 1fr) minmax(0, 340px) minmax(0, 860px) minmax(32px, 1fr);
+  }
+
+  main > .section.price-list-container > div {
+    grid-column: 3;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  main > .section.price-list-container > .default-content-wrapper {
+    grid-column: 2;
+    padding-right: 32px;
+  }
+}
