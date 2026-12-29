@@ -1,34 +1,58 @@
-# Your Project's Title...
-Your project's description...
+# AEM-EDS
 
-## Environments
-- Preview: https://main--AEM-EDS--asapaman.aem.page/
-- Live: https://main--AEM-EDS--asapaman.aem.live/
+My learning project for [Adobe Edge Delivery Services](https://www.aem.live/docs/) (EDS). I'm using it to learn how to build fast AEM websites with Document Authoring and plain JavaScript and CSS.
 
-## Documentation
+It's based on Adobe's [AEM boilerplate](https://github.com/adobe/aem-boilerplate).
 
-Before using the aem-boilerplate, we recommend you to go through the documentation on https://www.aem.live/docs/ and more specifically:
-1. [Developer Tutorial](https://www.aem.live/developer/tutorial)
-2. [The Anatomy of a Project](https://www.aem.live/developer/anatomy-of-a-project)
-3. [Web Performance](https://www.aem.live/developer/keeping-it-100)
-4. [Markup, Sections, Blocks, and Auto Blocking](https://www.aem.live/developer/markup-sections-blocks)
+## Links
 
-## Installation
+- **Live site:** https://main--aem-eds--asapaman.aem.live/
+- **Preview site:** https://main--aem-eds--asapaman.aem.page/
+- **Content:** https://da.live/#/asapaman/aem-eds (sign-in needed)
+
+## How it works
+
+- **Content** is written as documents in [da.live](https://da.live/).
+- **Code** lives in this repo. There is no framework and no build step.
+- **EDS** turns each document into HTML, and the code in this repo styles it in the browser.
+
+## Run it locally
+
+You need [Node.js](https://nodejs.org/) and Git.
 
 ```sh
-npm i
+git clone https://github.com/asapaman/AEM-EDS.git
+cd AEM-EDS
+npx -y @adobe/aem-cli up
 ```
 
-## Linting
+Then open http://localhost:3000. You'll see your local code with the content from the preview site.
+
+To check the code style:
 
 ```sh
+npm install
 npm run lint
 ```
 
-## Local development
+## Project structure
 
-1. Create a new repository based on the `aem-boilerplate` template
-1. Add the [AEM Code Sync GitHub App](https://github.com/apps/aem-code-sync) to the repository
-1. Install the [AEM CLI](https://github.com/adobe/helix-cli): `npm install -g @adobe/aem-cli`
-1. Start AEM Proxy: `aem up` (opens your browser at `http://localhost:3000`)
-1. Open the `AEM-EDS` directory in your favorite IDE and start coding :)
+| Path | What's inside |
+|---|---|
+| `blocks/` | Page components, one folder each: cards, columns, footer, fragment, header, hero, widget |
+| `scripts/scripts.js` | Page loading for this site |
+| `scripts/aem.js` | Adobe's core library, not edited here |
+| `styles/` | Global styles and fonts |
+| `icons/` | SVG icons |
+| `head.html` | Tags added to the head of every page |
+
+## Learn more
+
+- [Developer tutorial](https://www.aem.live/developer/tutorial)
+- [Anatomy of a project](https://www.aem.live/developer/anatomy-of-a-project)
+- [Markup, sections and blocks](https://www.aem.live/developer/markup-sections-blocks)
+- [Web performance](https://www.aem.live/developer/keeping-it-100)
+
+## License
+
+[Apache License 2.0](LICENSE)
