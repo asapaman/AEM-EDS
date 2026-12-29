@@ -86,7 +86,9 @@ footer .footer-links ul {
 
 footer .footer a:any-link {
   color: inherit;
-  text-decoration-color: var(--line-color);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 
 footer .footer a:hover {
