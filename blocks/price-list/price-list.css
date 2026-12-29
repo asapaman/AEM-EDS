@@ -8,7 +8,8 @@
   display: grid;
   grid-template:
     'name value' auto
-    'description value' auto / 1fr auto;
+    'description value' auto
+    'labels value' auto / 1fr auto;
   gap: 0 24px;
   padding: 18px 0;
   border-bottom: 1px solid var(--line-color);
@@ -41,6 +42,108 @@
   font-variant-numeric: tabular-nums;
 }
 
+.price-list li[hidden] {
+  display: none;
+}
+
+.price-list .price-list-labels {
+  grid-area: labels;
+  margin-top: 6px;
+}
+
+.price-list .price-list-labels span {
+  display: inline-block;
+  margin-right: 6px;
+  border: 1px solid var(--line-color);
+  border-radius: 999px;
+  padding: 1px 11px;
+  color: var(--muted-color);
+  font-size: 15px;
+}
+
+/* the square food mark used on packets and menus in India */
+.price-list .price-list-mark {
+  box-sizing: border-box;
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  margin-right: 10px;
+  border: 2px solid #1f8a3b;
+  background-color: white;
+  vertical-align: 0.05em;
+}
+
+.price-list .price-list-mark::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #1f8a3b;
+}
+
+.price-list .price-list-mark.egg {
+  border-color: #8a4b1f;
+}
+
+.price-list .price-list-mark.egg::before {
+  background-color: #8a4b1f;
+}
+
+/* with photos: a grid of drinks instead of a list */
+.price-list.photos > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  gap: 32px 24px;
+}
+
+.price-list.photos li {
+  align-content: start;
+  grid-template:
+    'photo photo' auto
+    'name value' auto
+    'description description' auto
+    'labels labels' auto / 1fr auto;
+  gap: 0 16px;
+  border: 0;
+  padding: 0;
+}
+
+.price-list.photos picture {
+  grid-area: photo;
+  margin-bottom: 14px;
+  line-height: 0;
+}
+
+.price-list.photos img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+/* books: the description is a handwritten note */
+.price-list.books .price-list-description {
+  margin-top: 4px;
+  color: var(--text-color);
+  font-family: var(--note-font-family);
+  font-size: 21px;
+  line-height: 1.5;
+}
+
+.price-list.books .price-list-value {
+  color: var(--muted-color);
+  font-weight: 400;
+}
+
+@media (width < 600px) {
+  .price-list.books li {
+    grid-template:
+      'name' auto
+      'value' auto
+      'description' auto / 1fr;
+  }
+}
+
 /* on wide screens the section heading sits beside the list */
 @media (width >= 900px) {
   main > .section.price-list-container {
@@ -58,6 +161,7 @@
 
   main > .section.price-list-container > .default-content-wrapper {
     grid-column: 2;
+    box-sizing: border-box;
     padding-right: 32px;
   }
 }

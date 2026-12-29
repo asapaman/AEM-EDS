@@ -13,14 +13,18 @@
 :root {
   /* colors */
   --background-color: #f4f6f3; /* morning mist */
-  --light-color: #e3eae4; /* mist over pines */
-  --dark-color: #1b3a34; /* deodar green */
+  --light-color: #e3eae4; /* mist over the lake */
+  --dark-color: #1b3a34; /* the hills after rain */
   --text-color: #1c2b28;
   --muted-color: #4d5f5a;
-  --link-color: #a3264a; /* buransh, the hill rhododendron */
+  --link-color: #a3264a; /* the red of a Mithila painting */
   --link-hover-color: #7d1836;
   --lamp-color: #f2c14e; /* the light left on */
   --line-color: #c3cfc7;
+  --button-color: var(--dark-color);
+  --button-text-color: #f4f6f3;
+  --on-dark-color: #f4f6f3;
+  --on-lamp-color: #1c2b28;
 
   /* fonts */
   --body-font-family: mukta, mukta-fallback, sans-serif;
@@ -42,6 +46,32 @@
 
   /* nav height */
   --nav-height: 64px;
+}
+
+/* the lamp switch in the header: the same cafe, after sunset */
+:root[data-lamp='evening'] {
+  color-scheme: dark;
+
+  --background-color: #13201d;
+  --light-color: #1c2e2a;
+  --dark-color: #0b1513;
+  --text-color: #e9efe9;
+  --muted-color: #afc0b8;
+  --link-color: #f2c14e;
+  --link-hover-color: #ffe09a;
+  --line-color: #35504a;
+  --button-color: #f2c14e;
+  --button-text-color: #1c2b28;
+}
+
+html {
+  scroll-padding-top: calc(var(--nav-height) + 16px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 /* fallback fonts */
@@ -204,9 +234,9 @@ button.button:disabled {
 
 a.button.primary,
 button.button.primary {
-  border-color: var(--dark-color);
-  background-color: var(--dark-color);
-  color: var(--background-color);
+  border-color: var(--button-color);
+  background-color: var(--button-color);
+  color: var(--button-text-color);
 }
 
 a.button.primary:hover,
@@ -226,7 +256,7 @@ button.button.primary:disabled:hover,
 button.button.primary:disabled:focus-visible {
   background-color: var(--light-color);
   border-color: var(--light-color);
-  color: var(--dark-color);
+  color: var(--muted-color);
 }
 
 a.button.secondary,
@@ -240,9 +270,9 @@ a.button.secondary:hover,
 a.button.secondary:focus-visible,
 button.button.secondary:hover,
 button.button.secondary:focus-visible {
-  border-color: var(--dark-color);
+  border-color: var(--link-color);
   background-color: var(--light-color);
-  color: var(--dark-color);
+  color: var(--link-color);
 }
 
 a.button.secondary[aria-disabled="true"],
@@ -253,7 +283,7 @@ button.button.secondary:disabled:hover,
 button.button.secondary:disabled:focus-visible {
   background-color: var(--light-color);
   border-color: var(--light-color);
-  color: var(--dark-color);
+  color: var(--muted-color);
 }
 
 /* high-impact call-to-action */
@@ -280,7 +310,7 @@ button.button.accent:disabled:hover,
 button.button.accent:disabled:focus-visible {
   background-color: var(--light-color);
   border-color: var(--light-color);
-  color: var(--dark-color);
+  color: var(--muted-color);
 }
 
 main img {
@@ -335,9 +365,11 @@ main .section.dark {
   --link-hover-color: white;
   --muted-color: #c5d3cc;
   --line-color: #3f5f57;
+  --button-color: var(--lamp-color);
+  --button-text-color: var(--on-lamp-color);
 
   background-color: var(--dark-color);
-  color: var(--background-color);
+  color: var(--on-dark-color);
 }
 
 main .section.centered {

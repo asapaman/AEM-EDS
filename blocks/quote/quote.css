@@ -1,0 +1,24 @@
+.quote figure {
+  max-width: 21em;
+  margin: 0 auto;
+  font-size: clamp(27px, 3.4vw, 40px);
+  text-align: center;
+}
+
+.quote blockquote {
+  margin: 0;
+  font-family: var(--heading-font-family);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.quote blockquote p,
+.quote figcaption p {
+  margin: 0;
+}
+
+.quote figcaption {
+  margin-top: 18px;
+  color: var(--muted-color);
+  font-size: var(--body-font-size-s);
+}

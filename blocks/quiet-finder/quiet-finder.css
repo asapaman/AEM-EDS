@@ -1,0 +1,69 @@
+.quiet-finder {
+  margin-top: 28px;
+}
+
+.quiet-finder .quiet-finder-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  margin-bottom: 32px;
+}
+
+.quiet-finder .quiet-finder-choices button {
+  border: 0;
+  border-bottom: 3px solid transparent;
+  padding: 6px 0;
+  background: none;
+  color: var(--muted-color);
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-l);
+  cursor: pointer;
+}
+
+.quiet-finder .quiet-finder-choices button:hover {
+  color: var(--text-color);
+}
+
+.quiet-finder .quiet-finder-choices button[aria-pressed='true'] {
+  border-color: var(--lamp-color);
+  color: inherit;
+}
+
+.quiet-finder .quiet-finder-result {
+  display: grid;
+  gap: 24px;
+}
+
+.quiet-finder .quiet-finder-result[hidden] {
+  display: none;
+}
+
+.quiet-finder .quiet-finder-photo {
+  line-height: 0;
+}
+
+.quiet-finder .quiet-finder-photo img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+}
+
+.quiet-finder .quiet-finder-suggestion > :first-child {
+  margin-top: 0;
+}
+
+.quiet-finder .quiet-finder-suggestion h3 {
+  font-size: var(--heading-font-size-xl);
+}
+
+@media (width >= 900px) {
+  .quiet-finder .quiet-finder-result {
+    grid-template-columns: 7fr 5fr;
+    align-items: center;
+    gap: 64px;
+  }
+
+  .quiet-finder .quiet-finder-photo img {
+    height: 440px;
+  }
+}

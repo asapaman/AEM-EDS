@@ -1,0 +1,53 @@
+.accordion {
+  max-width: 860px;
+}
+
+.accordion details {
+  border-bottom: 1px solid var(--line-color);
+}
+
+.accordion summary {
+  position: relative;
+  padding: 18px 44px 18px 0;
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-l);
+  line-height: 1.25;
+  list-style: none;
+  cursor: pointer;
+}
+
+.accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.accordion summary::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  width: 9px;
+  height: 9px;
+  margin-top: -8px;
+  border: solid var(--link-color);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.accordion details[open] summary::after {
+  margin-top: -2px;
+  transform: rotate(225deg);
+}
+
+.accordion summary:hover {
+  color: var(--link-color);
+}
+
+.accordion .accordion-answer {
+  max-width: 38em;
+  padding-bottom: 22px;
+  color: var(--muted-color);
+}
+
+.accordion .accordion-answer p:first-child {
+  margin-top: 0;
+}

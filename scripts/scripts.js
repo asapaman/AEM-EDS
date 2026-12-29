@@ -156,11 +156,27 @@ export function decorateMain(main) {
 }
 
 /**
+ * Sets day or evening colours before the page is shown.
+ * Uses the visitor's last choice, or their device setting if they haven't chosen.
+ */
+function lightTheLamp() {
+  let lamp;
+  try {
+    lamp = localStorage.getItem('lamp');
+  } catch (e) {
+    // storage can be blocked; the device setting still works
+  }
+  if (!lamp) lamp = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'evening' : 'day';
+  document.documentElement.dataset.lamp = lamp;
+}
+
+/**
  * Loads everything needed to get to LCP.
  * @param {Element} doc The container element
  */
 async function loadEager(doc) {
   document.documentElement.lang = 'en';
+  lightTheLamp();
   decorateTemplateAndTheme();
   const main = doc.querySelector('main');
   if (main) {
@@ -197,6 +213,8 @@ async function loadLazy(doc) {
 
   loadCSS(`${window.hlx.codeBasePath}/styles/lazy-styles.css`);
   loadFonts();
+
+  if (window.location.pathname.startsWith('/journal/')) import('./article-schema.js');
 }
 
 /**

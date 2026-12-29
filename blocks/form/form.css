@@ -1,0 +1,55 @@
+.form form {
+  display: grid;
+  gap: 20px 24px;
+  max-width: 860px;
+  margin-top: 28px;
+}
+
+.form .form-field {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+}
+
+.form label {
+  font-weight: 500;
+}
+
+.form input,
+.form select,
+.form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--muted-color);
+  border-radius: 4px;
+  padding: 9px 14px;
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+.form textarea {
+  resize: vertical;
+}
+
+.form button {
+  justify-self: start;
+}
+
+.form .form-status {
+  min-height: 1.6em;
+  margin: 0;
+  font-family: var(--note-font-family);
+  font-size: 22px;
+}
+
+@media (width >= 600px) {
+  .form form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .form .form-textarea,
+  .form .form-status {
+    grid-column: 1 / -1;
+  }
+}

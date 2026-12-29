@@ -1,0 +1,146 @@
+.gallery > ul {
+  list-style: none;
+  display: grid;
+  gap: 32px 20px;
+  margin: 0;
+  padding: 0;
+}
+
+.gallery .gallery-open {
+  display: block;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: none;
+  line-height: 0;
+  cursor: zoom-in;
+}
+
+.gallery .gallery-open img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+
+.gallery li p {
+  margin: 10px 0 0;
+  font-family: var(--note-font-family);
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+/* a wide one, a narrow one, three small, then one across the page */
+@media (width >= 900px) {
+  .gallery > ul {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .gallery li {
+    grid-column: span 2;
+  }
+
+  .gallery li:nth-child(6n + 1) {
+    grid-column: span 4;
+  }
+
+  .gallery li:nth-child(6n) {
+    grid-column: span 6;
+  }
+
+  .gallery .gallery-open img {
+    height: 400px;
+  }
+
+  .gallery li:nth-child(6n) img {
+    height: 480px;
+  }
+}
+
+.gallery dialog {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding: 64px 16px 24px;
+  background-color: #0b1513;
+  color: #f4f6f3;
+  text-align: center;
+}
+
+.gallery dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.gallery .gallery-stage {
+  flex: 1;
+  min-height: 0;
+}
+
+.gallery .gallery-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.gallery .gallery-stage picture {
+  display: block;
+  height: 100%;
+}
+
+.gallery dialog p {
+  margin: 16px 56px 0;
+  font-family: var(--note-font-family);
+  font-size: 22px;
+}
+
+.gallery dialog button {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(11 21 19 / 70%);
+  color: inherit;
+  cursor: pointer;
+}
+
+.gallery dialog button:hover {
+  background: var(--lamp-color);
+  color: #1c2b28;
+}
+
+.gallery dialog button:focus-visible {
+  outline-color: var(--lamp-color);
+}
+
+.gallery dialog button::before {
+  content: '←';
+  font-size: 24px;
+}
+
+.gallery dialog .gallery-previous {
+  bottom: 16px;
+  left: 16px;
+}
+
+.gallery dialog .gallery-next {
+  right: 16px;
+  bottom: 16px;
+}
+
+.gallery dialog .gallery-next::before {
+  content: '→';
+}
+
+.gallery dialog .gallery-close {
+  top: 10px;
+  right: 16px;
+}
+
+.gallery dialog .gallery-close::before {
+  content: '✕';
+}

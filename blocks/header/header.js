@@ -1,6 +1,41 @@
 import { getMetadata } from '../../scripts/aem.js';
 import { loadFragment } from '../fragment/fragment.js';
 
+const LAMP_ICON = `<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+  <path class="nav-lamp-shade" d="M8.2 2.5h7.6l4 9.5H4.2z"/>
+  <path d="M12 12v9M7.5 21.5h9"/>
+</svg>`;
+
+/**
+ * Builds the lamp switch, which changes the site between day and evening colours
+ * and remembers the choice in this browser
+ * @returns {HTMLButtonElement} the switch
+ */
+function createLampSwitch() {
+  const { dataset } = document.documentElement;
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'nav-lamp';
+  button.setAttribute('aria-label', 'Evening lamp');
+  button.innerHTML = LAMP_ICON;
+  const show = () => {
+    const isEvening = dataset.lamp === 'evening';
+    button.setAttribute('aria-pressed', isEvening);
+    button.title = isEvening ? 'Switch to day' : 'Switch to evening';
+  };
+  button.addEventListener('click', () => {
+    dataset.lamp = dataset.lamp === 'evening' ? 'day' : 'evening';
+    try {
+      localStorage.setItem('lamp', dataset.lamp);
+    } catch (e) {
+      // the switch still works for this page
+    }
+    show();
+  });
+  show();
+  return button;
+}
+
 // media query match that indicates mobile/tablet width
 const isDesktop = window.matchMedia('(min-width: 900px)');
 
@@ -139,6 +174,15 @@ export default async function decorate(block) {
       });
     });
   }
+
+  // mark the page you're on; journal stories count as the journal
+  nav.querySelectorAll('.nav-sections a').forEach((link) => {
+    const { pathname } = window.location;
+    if (link.pathname === pathname) link.setAttribute('aria-current', 'page');
+    else if (pathname.startsWith(`${link.pathname}/`)) link.setAttribute('aria-current', 'true');
+  });
+
+  nav.append(createLampSwitch());
 
   // hamburger for mobile
   const hamburger = document.createElement('div');

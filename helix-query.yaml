@@ -1,0 +1,28 @@
+# Every published page under /journal is listed in /query-index.json.
+# The journal-list block reads that file, so new stories appear by themselves.
+version: 1
+
+indices:
+  default:
+    include:
+      - /journal/**
+    target: /query-index.json
+    properties:
+      title:
+        select: head > meta[property="og:title"]
+        value: attribute(el, "content")
+      description:
+        select: head > meta[name="description"]
+        value: attribute(el, "content")
+      image:
+        select: head > meta[property="og:image"]
+        value: match(attribute(el, "content"), "^(?:https:\/\/[^/]+)?(\/.*)$")
+      date:
+        select: head > meta[name="date"]
+        value: attribute(el, "content")
+      text:
+        select: main
+        value: words(textContent(el), 0, 600)
+      lastModified:
+        select: none
+        value: parseTimestamp(headers["last-modified"], "ddd, DD MMM YYYY hh:mm:ss GMT")
