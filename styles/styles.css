@@ -77,13 +77,13 @@ html {
 /* fallback fonts */
 @font-face {
   font-family: eczar-fallback;
-  size-adjust: 98%;
+  size-adjust: 100.1%;
   src: local('Georgia');
 }
 
 @font-face {
   font-family: mukta-fallback;
-  size-adjust: 95%;
+  size-adjust: 93.6%;
   src: local('Arial');
 }
 
