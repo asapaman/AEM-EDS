@@ -200,6 +200,15 @@ a:hover {
   text-decoration: underline;
 }
 
+/* links inside text are underlined, so colour isn't the only clue */
+footer a:any-link,
+main p a:any-link:not(.button),
+main li a:any-link:not(.button) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
 /* buttons */
 p.button-wrapper {
   margin: 12px 0;

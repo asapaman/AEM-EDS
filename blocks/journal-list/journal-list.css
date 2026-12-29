@@ -29,8 +29,9 @@
   margin-top: 16px;
 }
 
-.journal-list h3 a:any-link {
+.journal-list li h3 a:any-link {
   color: inherit;
+  text-decoration: none;
 }
 
 .journal-list li:hover h3 a {
